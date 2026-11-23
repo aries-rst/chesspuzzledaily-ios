@@ -238,4 +238,4 @@ enum ReviewPrompt {
 }
 
 /// App Store URL for this app — fill in once the App Store Connect listing exists.
-let STORE_URL = "https://apps.apple.com/app/idXXXXXXXXXX"
+let STORE_URL = "https://apps.apple.com/app/id6823191045"
