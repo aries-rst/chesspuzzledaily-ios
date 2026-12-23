@@ -32,6 +32,7 @@ struct PremiumScreen: View {
                 if let err = premium.lastError {
                     Text(err).foregroundColor(BAD).font(.system(size: 13)).multilineTextAlignment(.center)
                 }
+                LegalLinks(lang: c.lang)
             }
             .padding(16).frame(maxWidth: .infinity)
             .background(CARD).overlay(RoundedRectangle(cornerRadius: 18).stroke(LINE, lineWidth: 1)).clipShape(RoundedRectangle(cornerRadius: 18))

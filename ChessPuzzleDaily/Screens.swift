@@ -282,6 +282,7 @@ struct HomeScreen: View {
                 }
                 Text(s.credit).foregroundColor(Color(red: 0x7D / 255, green: 0x6E / 255, blue: 0x58 / 255)).font(.system(size: 11))
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 12)
+                LegalLinks(lang: c.lang)
                 Spacer().frame(height: 8)
                 CrossPromoSection(accent: GOLD, textColor: TEXT, cardFill: CARD)
                 BannerAdView()
@@ -653,8 +654,41 @@ struct SettingsScreen: View {
             }
             Text(s.credit).foregroundColor(Color(red: 0x7D / 255, green: 0x6E / 255, blue: 0x58 / 255)).font(.system(size: 11))
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 12)
+            LegalLinks(lang: c.lang)
         }
     }
+}
+
+/// Privacy Policy and Terms of Use in the language of the app: menu, Settings and the Premium screen.
+struct LegalLinks: View {
+    let lang: Lang
+    var body: some View {
+        let x = LegalLinks.names[lang.rawValue] ?? ("Privacy Policy", "Terms of Use")
+        return HStack(spacing: 20) {
+            Link(destination: URL(string: "https://arestilabs.com/privacy")!) { Text(x.0).underline() }
+            Link(destination: URL(string: "https://arestilabs.com/terms")!) { Text(x.1).underline() }
+        }
+        .foregroundColor(MUTED).font(.system(size: 13)).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 10)
+    }
+    static let names: [String: (String, String)] = [
+        "ru": ("Конфиденциальность", "Условия использования"),
+        "uz": ("Maxfiylik siyosati", "Foydalanış şartlari"),
+        "en": ("Privacy Policy", "Terms of Use"),
+        "kk": ("Құпиялық саясаты", "Пайдалану шарттары"),
+        "tr": ("Gizlilik politikası", "Kullanım koşulları"),
+        "de": ("Datenschutz", "Nutzungsbedingungen"),
+        "es": ("Privacidad", "Condiciones de uso"),
+        "fr": ("Confidentialité", "Conditions d’utilisation"),
+        "pt": ("Privacidade", "Termos de uso"),
+        "id": ("Kebijakan privasi", "Ketentuan penggunaan"),
+        "hi": ("गोपनीयता नीति", "उपयोग की शर्तें"),
+        "ar": ("سياسة الخصوصية", "شروط الاستخدام"),
+        "fa": ("حریم خصوصی", "شرایط استفاده"),
+        "ja": ("プライバシーポリシー", "利用規約"),
+        "ko": ("개인정보 처리방침", "이용약관"),
+        "zh-CN": ("隐私政策", "使用条款"),
+        "zh-TW": ("隱私權政策", "使用條款")
+    ]
 }
 
 private struct SettingRow<Content: View>: View {
