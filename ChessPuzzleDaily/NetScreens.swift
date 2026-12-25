@@ -63,8 +63,7 @@ struct NetLobbyScreen: View {
                     GoldButton(text: "📶 " + t("Создать игру", "Host a Game") + (c.premium.isPremium ? "" : " 👑")) { c.hostNetGame() }
                     AltButton(text: "🔎 " + t("Найти игру (бесплатно)", "Find a Game (free)")) { net.joinGame() }
                     Text(t("Включите Bluetooth (и лучше Wi-Fi) — без них телефоны не найдут друг друга.",
-                           "Turn on Bluetooth (and preferably Wi-Fi) — without them the phones can’t find each other.") + " "
-                         + t("Игра между iPhone и Android невозможна.", "iPhone and Android can't play each other."))
+                           "Turn on Bluetooth (and preferably Wi-Fi) — without them the phones can’t find each other.") + " ")
                         .foregroundColor(MUTED).font(.system(size: 12))
                 case .hosting:
                     HStack { Spacer(); ProgressView().tint(GOLD); Spacer() }
