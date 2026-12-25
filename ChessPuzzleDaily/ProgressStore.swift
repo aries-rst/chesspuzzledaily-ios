@@ -8,7 +8,7 @@ struct DayResult: Codable, Equatable { var status: String; var grid: String; var
 /// Supported UI languages — full 17-language set, matching the Kotlin original
 /// (Lang.kt + LangAsia.kt + LangMore.kt).
 enum Lang: String, CaseIterable {
-    case ru, en, uz, kk, tr, es, pt, fr, de, id, hi, ar, fa, ja, ko
+    case ru, en, uk, uz, kk, tr, es, pt, fr, de, id, hi, ar, fa, ja, ko
     case zh = "zh-CN"
     case zhTW = "zh-TW"
 
@@ -16,6 +16,7 @@ enum Lang: String, CaseIterable {
         switch self {
         case .ru: return "Русский"
         case .en: return "English"
+        case .uk: return "Українська"
         case .uz: return "O‘zbekcha"
         case .kk: return "Қазақша"
         case .tr: return "Türkçe"
@@ -34,6 +35,15 @@ enum Lang: String, CaseIterable {
         }
     }
     var rtl: Bool { self == .ar || self == .fa }
+    /// The language of the phone if the game has it; Russian for the neighbouring countries; otherwise English.
+    static var ofPhone: Lang {
+        #if DEBUG
+        if let l = Lang.of(Shots.lang) { return l }
+        #endif
+        let l = Locale(identifier: Locale.preferredLanguages.first ?? "en"), c = l.language.languageCode?.identifier ?? "en"
+        if c == "zh" { return l.language.script?.identifier == "Hant" || ["TW", "HK", "MO"].contains(l.region?.identifier ?? "") ? .zhTW : .zh }
+        return Lang.of(c) ?? (["be", "ky", "tg", "tk", "az", "hy", "ka"].contains(c) ? .ru : .en)
+    }
     static func of(_ code: String?) -> Lang? { Lang.allCases.first { $0.rawValue == code } }
 }
 

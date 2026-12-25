@@ -209,6 +209,7 @@ struct LangScreen: View {
 
 // ---------- home ----------
 struct HomeScreen: View {
+    @ObservedObject private var update = UpdateCheck.shared
     @ObservedObject var c: GameController
     var body: some View {
         guard let db = c.db else { return AnyView(EmptyView()) }
@@ -227,6 +228,12 @@ struct HomeScreen: View {
                     Text(s.appTitle).foregroundColor(TEXT).font(.system(size: 25, weight: .bold)).multilineTextAlignment(.center).padding(.top, 6)
                     Text(s.subtitle).foregroundColor(MUTED).multilineTextAlignment(.center)
                 }.frame(maxWidth: .infinity)
+                if update.available {
+                    Link(destination: UpdateCheck.page) {
+                        Text(playText(c.lang, "Вышла новая версия — обновить", "A new version is out — update")).fontWeight(.bold).foregroundColor(BG)
+                            .frame(maxWidth: .infinity).padding(.vertical, 12).background(GOLD).clipShape(RoundedRectangle(cornerRadius: 14))
+                    }.padding(.top, 10)
+                }
                 HStack(spacing: 8) {
                     Pill(label: "🔥 \(s.streak):", value: "\(c.store.displayStreak(n))")
                     Pill(label: "♟ \(s.ranks[Ranks.index(c.store.rating)]):", value: "\(Int(c.store.rating))")
@@ -267,8 +274,8 @@ struct HomeScreen: View {
                 }
                 Spacer().frame(height: 10)
                 HStack(spacing: 10) {
-                    AltButton(text: "♟️ \(c.lang == .ru ? "Партия" : "Play")") { c.openPlay() }
-                    AltButton(text: "📡 \(c.lang == .ru ? "Играть рядом" : "Play Nearby")") { c.openNetPlay() }
+                    AltButton(text: "♟️ \(playText(c.lang, "Партия", "Play"))") { c.openPlay() }
+                    AltButton(text: "📡 \(playText(c.lang, "Играть рядом", "Play Nearby"))") { c.openNetPlay() }
                 }
                 Spacer().frame(height: 10)
                 HStack(spacing: 10) {
@@ -284,7 +291,7 @@ struct HomeScreen: View {
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 12)
                 LegalLinks(lang: c.lang)
                 Spacer().frame(height: 8)
-                CrossPromoSection(accent: GOLD, textColor: TEXT, cardFill: CARD)
+                SiteLink(c: c)
                 BannerAdView()
             }
         )
@@ -576,6 +583,7 @@ struct StatsScreen: View {
 }
 
 struct SettingsScreen: View {
+    @ObservedObject private var ads = AdsState.shared
     @ObservedObject var c: GameController
     @State private var hint = ""
     var body: some View {
@@ -610,12 +618,12 @@ struct SettingsScreen: View {
                     .frame(maxWidth: .infinity)
                     .onTapGesture {
                         if c.pickBoardTheme(t) { hint = "" }
-                        else if t.premiumOnly { hint = c.lang == .ru ? "👑 Доступно в Premium" : "👑 Available with Premium" }
+                        else if t.premiumOnly { hint = "👑 " + playText(c.lang, "Премиум", "Premium") }
                         else { hint = t.unlockStreak > 0 ? s.unlockStreak(t.unlockStreak) : s.unlockTrain(t.unlockTrain) }
                     }
                 }
             }.padding(.bottom, 6)
-            Text(c.lang == .ru ? "Фигуры" : "Pieces").foregroundColor(MUTED).font(.system(size: 13)).padding(.top, 8).padding(.bottom, 6)
+            Text(playText(c.lang, "Фигуры", "Pieces")).foregroundColor(MUTED).font(.system(size: 13)).padding(.top, 8).padding(.bottom, 6)
                 .frame(maxWidth: .infinity, alignment: .leading)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 10) {
                 ForEach(PieceSet.allCases, id: \.self) { ps in
@@ -635,7 +643,7 @@ struct SettingsScreen: View {
                         Text(ps.name(c.lang)).foregroundColor(TEXT).font(.system(size: 11)).lineLimit(1)
                     }
                     .onTapGesture {
-                        if c.pickPieceSet(ps) { hint = "" } else { hint = c.lang == .ru ? "👑 Доступно в Premium" : "👑 Available with Premium" }
+                        if c.pickPieceSet(ps) { hint = "" } else { hint = "👑 " + playText(c.lang, "Премиум", "Premium") }
                     }
                 }
             }.padding(.bottom, 6)
@@ -644,17 +652,20 @@ struct SettingsScreen: View {
                 Seg(text: s.on, on: c.store.notify) { c.sound.click(); c.setNotify(true) }
                 Seg(text: s.off, on: !c.store.notify) { c.sound.click(); c.setNotify(false) }
             }
-            SettingRow(label: c.lang == .ru ? "Премиум" : "Premium") {
+            SettingRow(label: playText(c.lang, "Премиум", "Premium")) {
                 if c.premium.isPremium {
-                    Seg(text: "👑 " + (c.lang == .ru ? "Активен" : "Active"), on: true) {}
+                    Seg(text: "👑 ✓", on: true) {}
                 } else {
-                    Seg(text: c.lang == .ru ? "Купить" : "Buy", on: false) { c.sound.click(); c.go(.premium) }
-                    Seg(text: c.lang == .ru ? "Восстановить" : "Restore", on: false) { Task { await c.premium.restore() } }
+                    Seg(text: c.premium.priceText, on: false) { c.sound.click(); c.go(.premium) }
+                    Seg(text: playText(c.lang, "Восстановить", "Restore"), on: false) { Task { await c.premium.restore() } }
                 }
             }
             Text(s.credit).foregroundColor(Color(red: 0x7D / 255, green: 0x6E / 255, blue: 0x58 / 255)).font(.system(size: 11))
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 12)
             LegalLinks(lang: c.lang)
+            if ads.privacyOptions && !c.premium.isPremium {
+                AltButton(text: playText(c.lang, "Настройки конфиденциальности рекламы", "Ad privacy settings"), ghost: true) { AdsInit.showPrivacyOptions() }
+            }
         }
     }
 }
@@ -665,14 +676,15 @@ struct LegalLinks: View {
     var body: some View {
         let x = LegalLinks.names[lang.rawValue] ?? ("Privacy Policy", "Terms of Use")
         return HStack(spacing: 20) {
-            Link(destination: URL(string: "https://arestilabs.com/privacy")!) { Text(x.0).underline() }
-            Link(destination: URL(string: "https://arestilabs.com/terms")!) { Text(x.1).underline() }
+            Link(destination: SiteLinks.page("privacy", lang)) { Text(x.0).underline() }
+            Link(destination: SiteLinks.page("terms", lang)) { Text(x.1).underline() }
         }
         .foregroundColor(MUTED).font(.system(size: 13)).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.top, 10)
     }
     static let names: [String: (String, String)] = [
         "ru": ("Конфиденциальность", "Условия использования"),
-        "uz": ("Maxfiylik siyosati", "Foydalanış şartlari"),
+        "uk": ("Конфіденційність", "Умови використання"),
+        "uz": ("Maxfiylik siyosati", "Foydalanish shartlari"),
         "en": ("Privacy Policy", "Terms of Use"),
         "kk": ("Құпиялық саясаты", "Пайдалану шарттары"),
         "tr": ("Gizlilik politikası", "Kullanım koşulları"),

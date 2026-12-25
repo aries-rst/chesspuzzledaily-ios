@@ -1,12 +1,19 @@
 import SwiftUI
 
-// Paywall, nearby-play lobby and the live nearby board. Strings are RU/EN (other languages fall
-// back to English) via `playText`, like the local game screens in LocalGame.swift.
+// Paywall, nearby-play lobby and the live nearby board. Strings go through `playText`, like the local game screens in LocalGame.swift.
 
 // ---------- paywall ----------
 struct PremiumScreen: View {
     @ObservedObject var c: GameController
     @ObservedObject var premium: PremiumStore
+    private var premiumText: String {
+        let t = playText(c.lang, "", "premBody")
+        if c.lang == .ru { return "• Без рекламы\n• Создание партий «Играть рядом» по Wi-Fi и Bluetooth\n• Подсказки, архив и заморозка серии — без просмотра рекламы\n\nОдна покупка — навсегда. Друзья присоединяются к вашей партии бесплатно." }
+        if c.lang == .en { return "• No ads\n• Host “Play Nearby” games over Wi-Fi and Bluetooth\n• Hints, archive and streak freeze without watching ads\n\nOne purchase, forever. Friends join your games for free." }
+        return t
+    }
+    private var buyText: String { playText(c.lang, "Купить за {p}", "Buy for ").replacingOccurrences(of: "{p}", with: premium.priceText) + (c.lang == .en ? premium.priceText : "") }
+
     var body: some View {
         let t = { (ru: String, en: String) in playText(c.lang, ru, en) }
         return Page {
@@ -14,16 +21,12 @@ struct PremiumScreen: View {
             VStack(spacing: 14) {
                 Text("👑").font(.system(size: 52))
                 Text(t("Премиум", "Premium")).foregroundColor(TEXT).font(.system(size: 22, weight: .bold))
-                Text(t("Разовая покупка — навсегда.", "One-time purchase — yours forever.")).foregroundColor(MUTED).multilineTextAlignment(.center)
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(t("🚫 Без рекламы", "🚫 No ads")).foregroundColor(TEXT)
-                    Text(t("💡 Подсказки, архив и заморозка серии без видео", "💡 Hints, archive and streak freeze without videos")).foregroundColor(TEXT)
-                    Text(t("🤖 Игра с ботом — 5 уровней", "🤖 Play the bot — 5 levels")).foregroundColor(TEXT)
+                    Text(t("🤖 Игра с ботом — 6 уровней", "🤖 Play the bot — 6 levels")).foregroundColor(TEXT)
                     Text(t("🎨 Все 14 досок и 6 наборов фигур", "🎨 All 14 boards and 6 piece sets")).foregroundColor(TEXT)
-                    Text(t("📡 Создание игры рядом по Bluetooth / Wi-Fi (присоединиться можно бесплатно)",
-                           "📡 Host nearby games over Bluetooth / Wi-Fi (joining is free)")).foregroundColor(TEXT)
+                    Text(premiumText).foregroundColor(TEXT).lineSpacing(3)
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
-                GoldButton(text: "\(t("Купить", "Buy")) · \(premium.priceText)", enabled: !premium.isLoading && !premium.isPremium) {
+                GoldButton(text: buyText, enabled: !premium.isLoading && !premium.isPremium) {
                     Task { await premium.purchase() }
                 }
                 AltButton(text: t("Восстановить покупки", "Restore Purchases"), ghost: true) {
@@ -53,14 +56,15 @@ struct NetLobbyScreen: View {
                 switch net.state {
                 case .idle:
                     Text(t("Ваше имя для соперника", "Your name for the opponent")).foregroundColor(MUTED).font(.system(size: 13, weight: .semibold))
-                    TextField(t("Например, Рустам", "e.g. Alex"), text: $net.playerName)
+                    TextField("", text: $net.playerName)
                         .textInputAutocapitalization(.words).autocorrectionDisabled()
                         .padding(12).background(BG2).foregroundColor(TEXT)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                     GoldButton(text: "📶 " + t("Создать игру", "Host a Game") + (c.premium.isPremium ? "" : " 👑")) { c.hostNetGame() }
                     AltButton(text: "🔎 " + t("Найти игру (бесплатно)", "Find a Game (free)")) { net.joinGame() }
-                    Text(t("Оба телефона должны быть рядом, с включёнными Bluetooth и Wi-Fi. Игра между iPhone и Android невозможна.",
-                           "Both phones must be near each other with Bluetooth and Wi-Fi on. iPhone and Android can't play each other."))
+                    Text(t("Включите Bluetooth (и лучше Wi-Fi) — без них телефоны не найдут друг друга.",
+                           "Turn on Bluetooth (and preferably Wi-Fi) — without them the phones can’t find each other.") + " "
+                         + t("Игра между iPhone и Android невозможна.", "iPhone and Android can't play each other."))
                         .foregroundColor(MUTED).font(.system(size: 12))
                 case .hosting:
                     HStack { Spacer(); ProgressView().tint(GOLD); Spacer() }

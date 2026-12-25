@@ -128,7 +128,7 @@ enum BoardTheme: String, CaseIterable {
                                          .ice: "Лёд", .coffee: "Кофе", .night: "Ночь", .cherry: "Вишня"]
         let en: [BoardTheme: String] = [.samarkand: "Samarkand", .emerald: "Emerald", .ebony: "Ebony", .rose: "Rose", .sand: "Desert",
                                          .ice: "Ice", .coffee: "Coffee", .night: "Night", .cherry: "Cherry"]
-        return (lang == .ru ? ru[self] : en[self]) ?? rawValue
+        return playText(lang, ru[self] ?? rawValue, en[self] ?? rawValue)
     }
 }
 
@@ -158,7 +158,7 @@ enum PieceSet: String, CaseIterable {
     func name(_ lang: Lang) -> String {
         let ru: [PieceSet: String] = [.classic: "Классика", .goldSilver: "Золото и серебро", .wood: "Дерево", .marble: "Мрамор", .ruby: "Рубин и сапфир", .neon: "Неон"]
         let en: [PieceSet: String] = [.classic: "Classic", .goldSilver: "Gold & Silver", .wood: "Wood", .marble: "Marble", .ruby: "Ruby & Sapphire", .neon: "Neon"]
-        return (lang == .ru ? ru[self] : en[self]) ?? rawValue
+        return playText(lang, ru[self] ?? rawValue, en[self] ?? rawValue)
     }
 }
 

@@ -3,6 +3,7 @@ import SwiftUI
 import UIKit
 import GoogleMobileAds
 import AppTrackingTransparency
+import UserMessagingPlatform
 
 // Port of AdManager.kt — real Google Mobile Ads SDK wiring, same shape as the Android build:
 // a banner on the home screen only, an interstitial every few training/rush rounds, and a
@@ -30,23 +31,40 @@ enum AdUnitIds {
 }
 
 @MainActor
+final class AdsState: ObservableObject {
+    static let shared = AdsState()
+    @Published var privacyOptions = false
+}
+
+@MainActor
 enum AdsInit {
         private(set) static var ready = false
 
-        /// Starts the Google Mobile Ads SDK once and preloads the first interstitial/rewarded ad.
-        /// No-op while `adsEnabled` is false. Call once at app launch.
+        private static var startRequested = false
+
+        /// First the consent form (UMP, shown by Google only where the law requires it: EEA, UK, Switzerland),
+        /// then Apple's tracking question, then the SDK. Call once at app launch.
         static func start() {
-                    guard adsEnabled, !premiumActive, !ready, !startRequested else { return }
-                    startRequested = true
-                    // Ask for App Tracking Transparency once the UI is on screen, then start the SDK.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                        ATTrackingManager.requestTrackingAuthorization { _ in
-                            DispatchQueue.main.async { startSDK() }
-                        }
-                    }
+            guard adsEnabled, !premiumActive, !ready, !startRequested, !Shots.active else { return }
+            startRequested = true
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                do {
+                    try await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
+                    if let vc = topViewController() { try await ConsentForm.loadAndPresentIfRequired(from: vc) }
+                } catch {}
+                if ATTrackingManager.trackingAuthorizationStatus == .notDetermined { _ = await ATTrackingManager.requestTrackingAuthorization() }
+                AdsState.shared.privacyOptions = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+                guard ConsentInformation.shared.canRequestAds else { startRequested = false; return }
+                startSDK()
+            }
         }
 
-        private static var startRequested = false
+        /// Lets a player change the decision about personalised ads later.
+        static func showPrivacyOptions() {
+            guard let vc = topViewController() else { return }
+            Task { @MainActor in try? await ConsentForm.presentPrivacyOptionsForm(from: vc) }
+        }
 
         private static func startSDK() {
                     MobileAds.shared.start { _ in

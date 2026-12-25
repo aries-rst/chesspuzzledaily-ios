@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Günün Hamlesi";
+"NSLocalNetworkUsageDescription" = "Yakındaki bir oyuncuyu Wi-Fi veya Bluetooth ile bulmak için kullanılır.";
+"NSUserTrackingUsageDescription" = "Bu tanımlayıcı size daha uygun reklamlar göstermek için kullanılır.";
+"NSBluetoothAlwaysUsageDescription" = "Yakındaki bir oyuncuyu Wi-Fi veya Bluetooth ile bulmak için kullanılır.";

@@ -24,7 +24,9 @@ targets:
     info:
       path: ChessPuzzleDaily/Info.plist
       properties:
-        CFBundleDisplayName: "Ход дня"
+        CFBundleDisplayName: "Move of the Day"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ru, uk, uz, kk, tr, de, es, fr, pt, id, hi, ar, fa, ja, ko, zh-Hans, zh-Hant]
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
@@ -42,12 +44,12 @@ targets:
         # Nearby multiplayer (premium feature, NetPlay.swift) — MultipeerConnectivity needs both
         # of these usage strings plus the Bonjour service declaration to discover/host over
         # Bluetooth and local Wi-Fi.
-        NSLocalNetworkUsageDescription: "Используется для игры по сети с другим игроком рядом (Bluetooth / Wi-Fi)."
-        NSBluetoothAlwaysUsageDescription: "Используется для поиска игроков рядом через Bluetooth."
+        NSLocalNetworkUsageDescription: "Used to find another player nearby over Wi-Fi or Bluetooth."
+        NSBluetoothAlwaysUsageDescription: "Used to find another player nearby over Wi-Fi or Bluetooth."
         NSBonjourServices:
           - _cpd-chess._tcp
           - _cpd-chess._udp
-        NSUserTrackingUsageDescription: "This identifier is used to show you more relevant ads. / Этот идентификатор используется для показа более релевантной рекламы."
+        NSUserTrackingUsageDescription: "This identifier is used to show you more relevant ads."
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
           - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
@@ -102,7 +104,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aries-rst.chesspuzzledaily.app
-        MARKETING_VERSION: "1.1"
+        MARKETING_VERSION: "1.2"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Ход дня";
+"NSLocalNetworkUsageDescription" = "Нужен, чтобы найти другого игрока рядом по Wi-Fi или Bluetooth.";
+"NSUserTrackingUsageDescription" = "Этот идентификатор используется для показа более подходящей рекламы.";
+"NSBluetoothAlwaysUsageDescription" = "Нужен, чтобы найти другого игрока рядом по Wi-Fi или Bluetooth.";

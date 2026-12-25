@@ -27,7 +27,7 @@ enum Reminder {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
         guard store.notify else { return }
-        let s = stringsFor(store.lang ?? .ru)
+        let s = stringsFor(store.lang ?? .ofPhone)
         let content = UNMutableNotificationContent()
         content.title = s.notifTitle
         content.body = s.notifText

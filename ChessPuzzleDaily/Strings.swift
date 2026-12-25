@@ -1726,6 +1726,7 @@ func stringsFor(_ lang: Lang) -> Strings {
     switch lang {
     case .ru: return RU
     case .en: return EN
+    case .uk: return UK
     case .uz: return UZ
     case .kk: return KK
     case .tr: return TR
@@ -1806,6 +1807,7 @@ func themeName(_ key: String, _ lang: Lang) -> String? {
     switch lang {
     case .ru: return THEME_NAMES[key]?.ru
     case .en: return THEME_NAMES[key]?.en
+    case .uk: return THEME_NAMES_UK[key] ?? THEME_NAMES[key]?.en
     case .uz: return THEME_NAMES[key]?.uz
     default:
         return THEME_NAMES_MORE[key]?[lang] ?? THEME_NAMES_ASIA[key]?[lang] ?? THEME_NAMES[key]?.en

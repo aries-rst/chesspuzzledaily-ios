@@ -1,0 +1,14 @@
+name: Engine test
+# The rules and the bots without the screens, on a Linux machine
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'ChessPuzzleDaily/ChessMaster.swift', 'ChessPuzzleDaily/ChessBot.swift', 'tools/engine_test.swift', .github/workflows/engine.yml ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/t; cp ChessPuzzleDaily/Chess{Master,Bot,Engine}.swift /tmp/t; cp tools/engine_test.swift /tmp/t/main.swift
+          cd /tmp/t; swiftc -O -D ENGINE_TEST *.swift -o t && ./t

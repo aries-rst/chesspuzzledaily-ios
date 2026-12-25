@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-// Full games on one phone: vs. the offline bot (5 levels, Premium) or two players taking turns
+// Full games on one phone: vs. the offline bot (6 levels, Premium) or two players taking turns
 // on the same device (free). Draws: stalemate, threefold repetition, 50-move rule, insufficient
 // material, agreement. The game in progress is saved and can be continued later.
 
@@ -99,7 +99,7 @@ final class LocalGameManager: ObservableObject, BoardDisplaying {
     func resume() -> Bool {
         guard let d = UserDefaults.standard.dictionary(forKey: Self.saveKey) else { return false }
         let isBot = (d["mode"] as? String) == "bot"
-        mode = isBot ? .bot(level: max(1, min(5, d["level"] as? Int ?? 3))) : .twoPlayer
+        mode = isBot ? .bot(level: max(1, min(BOT_LEVELS, d["level"] as? Int ?? 3))) : .twoPlayer
         humanColor = Character((d["color"] as? String) ?? "w")
         resetBoard()
         for uci in (d["moves"] as? [String]) ?? [] {
@@ -210,11 +210,14 @@ final class LocalGameManager: ObservableObject, BoardDisplaying {
         guard case .bot(let level) = mode, end == nil, position.turn != humanColor, !thinking else { return }
         thinking = true
         let snapshot = position.clone()
-        let hist = keys
+        let hist = keys, fens = history.map { $0.0.fen() }
         let id = gameId
         Task.detached(priority: .userInitiated) {
             let started = Date()
-            let m = ChessBot.bestMove(snapshot, level: level, history: hist)
+            let m: Move?
+            if level >= BOT_LEVELS {
+                m = ChessMaster.shared.best(snapshot.fen(), past: fens, seconds: 3).flatMap { snapshot.moveFromUci($0) }
+            } else { m = ChessBot.bestMove(snapshot, level: level, history: hist) }
             let elapsed = Date().timeIntervalSince(started)
             if elapsed < 0.45 { try? await Task.sleep(nanoseconds: UInt64((0.45 - elapsed) * 1_000_000_000)) }
             await MainActor.run {
@@ -244,6 +247,13 @@ final class LocalGameManager: ObservableObject, BoardDisplaying {
         save()
         botIfNeeded()
     }
+
+    #if DEBUG
+    func demo(_ moves: [String]) {
+        for u in moves { if let m = position.moveFromUci(u) { applyMove(m, silent: true) } }
+        lastFromToFromHistory()
+    }
+    #endif
 
     func resign() {
         guard end == nil else { return }
@@ -293,9 +303,24 @@ enum BotStats {
 
 let NET_START_FEN_PUBLIC = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
-// MARK: - Shared text helpers (RU / EN, other languages fall back to EN)
+// MARK: - Shared text helpers
 
-func playText(_ lang: Lang, _ ru: String, _ en: String) -> String { lang == .ru ? ru : en }
+/// Russian and English texts stand in the code, the other languages are in play.json (key: the English text).
+func playText(_ lang: Lang, _ ru: String, _ en: String) -> String {
+    lang == .ru ? ru : lang == .en ? en : PLAY_TEXTS[lang.rawValue]?[en] ?? en
+}
+private let PLAY_TEXTS: [String: [String: String]] = {
+    guard let u = Bundle.main.url(forResource: "play", withExtension: "json"), let d = try? Data(contentsOf: u) else { return [:] }
+    return (try? JSONDecoder().decode([String: [String: String]].self, from: d)) ?? [:]
+}()
+
+let BOT_LEVELS = 6
+func botLevelName(_ l: Int, _ lang: Lang) -> String {
+    let ru = ["Новичок", "Любитель", "Клубный игрок", "Кандидат в мастера", "Гроссмейстер", "Чемпион мира"]
+    let en = ["Novice", "Amateur", "Club player", "Candidate master", "Grandmaster", "World champion"]
+    let i = max(0, min(BOT_LEVELS - 1, l - 1))
+    return playText(lang, ru[i], en[i])
+}
 
 func endText(_ e: GameEnd, lang: Lang, me: Character?) -> (String, Color) {
     let t = { (ru: String, en: String) in playText(lang, ru, en) }
@@ -365,14 +390,11 @@ struct PlaySetupScreen: View {
                 }
                 if vsBot {
                     Text(t("Уровень бота", "Bot level")).foregroundColor(MUTED).font(.system(size: 13, weight: .semibold))
-                    HStack(spacing: 8) {
-                        ForEach(1...5, id: \.self) { l in Chip(text: "\(l)", on: level == l) { level = l } }
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
+                        ForEach(1...BOT_LEVELS, id: \.self) { l in Chip(text: botLevelName(l, L), on: level == l) { level = l } }
                     }
-                    Text(levelName(level, L)).foregroundColor(TEXT).font(.system(size: 14))
                     let r = BotStats.get(level)
-                    Text(t("Ваш счёт против этого уровня: \(r[0]) побед · \(r[1]) ничьих · \(r[2]) поражений",
-                           "Your score vs. this level: \(r[0]) wins · \(r[1]) draws · \(r[2]) losses"))
-                        .foregroundColor(MUTED).font(.system(size: 12))
+                    Text("🏆 \(r[0])   🤝 \(r[1])   ✖️ \(r[2])").foregroundColor(MUTED).font(.system(size: 13))
                     Text(t("Ваш цвет", "Your colour")).foregroundColor(MUTED).font(.system(size: 13, weight: .semibold))
                     HStack(spacing: 8) {
                         Chip(text: t("Белые", "White"), on: color == "w") { color = "w" }
@@ -392,12 +414,6 @@ struct PlaySetupScreen: View {
             .padding(16).frame(maxWidth: .infinity)
             .background(CARD).overlay(RoundedRectangle(cornerRadius: 18).stroke(LINE, lineWidth: 1)).clipShape(RoundedRectangle(cornerRadius: 18))
         }
-    }
-
-    private func levelName(_ l: Int, _ lang: Lang) -> String {
-        let ru = ["Новичок", "Любитель", "Клубный игрок", "Сильный", "Мастер"]
-        let en = ["Beginner", "Casual", "Club player", "Strong", "Master"]
-        return lang == .ru ? ru[l - 1] : en[l - 1]
     }
 }
 
@@ -438,7 +454,7 @@ struct PlayGameScreen: View {
 
     private var top: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Header(c: c, title: game.isBotGame ? t("Бот · уровень \(game.botLevel)", "Bot · level \(game.botLevel)") : t("Вдвоём", "Two players"))
+            Header(c: c, title: game.isBotGame ? t("🤖 Бот", "🤖 Bot") + " · " + botLevelName(game.botLevel, c.lang) : t("Вдвоём", "Two players"))
             HStack {
                 Circle().fill(game.turn == "w" ? Color(red: 0.98, green: 0.96, blue: 0.92) : Color(red: 0.17, green: 0.15, blue: 0.13))
                     .overlay(Circle().stroke(Color(red: 0.54, green: 0.48, blue: 0.38), lineWidth: 2)).frame(width: 14, height: 14)

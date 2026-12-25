@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "今日の一手";
+"NSLocalNetworkUsageDescription" = "Wi-FiまたはBluetoothで近くのプレイヤーを探すために使用します。";
+"NSUserTrackingUsageDescription" = "この識別子は、より関連性の高い広告を表示するために使用されます。";
+"NSBluetoothAlwaysUsageDescription" = "Wi-FiまたはBluetoothで近くのプレイヤーを探すために使用します。";

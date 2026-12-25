@@ -76,7 +76,7 @@ final class GameController: ObservableObject {
 
     init(store: ProgressStore, sound: SoundManager) {
         self.store = store; self.sound = sound
-        self.lang = store.lang ?? .ru
+        self.lang = store.lang ?? .ofPhone
         self.muted = store.muted
         self.boardTheme = store.boardTheme
         localGame.sound = sound
@@ -116,6 +116,32 @@ final class GameController: ObservableObject {
     }
 
     // ---------- full games on one phone (bot / two players) ----------
+    #if DEBUG
+    /// Opens a screen for the pictures made by the GitHub build ("-shot bot_en"); not in the App Store build.
+    func shot() {
+        setLanguage(Lang.ofPhone)
+        switch Shots.name {
+        case "play": go(.playSetup)
+        case "bot", "human":
+            localGame.boardTheme = boardTheme
+            localGame.start(Shots.name == "bot" ? .bot(level: BOT_LEVELS) : .twoPlayer, humanColor: "w")
+            localGame.demo(["e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6", "b5a4", "g8f6", "e1g1", "f8e7", "f1e1", "b7b5", "a4b3", "d7d6"])
+            go(.playGame)
+        case "premium": go(.premium)
+        case "lobby": go(.netLobby)
+        case "settings": go(.settings)
+        case "stats": go(.stats)
+        case "lessons": go(.lessons)
+        case "daily": startDaily(today())
+        case "training": startTraining()
+        case "switch":  // the language changes while the screen is open
+            setLanguage(.ru); go(.playSetup)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.setLanguage(Lang.ofPhone) }
+        default: go(.home)
+        }
+    }
+    #endif
+
     func openPlay() { sound.click(); go(.playSetup) }
 
     func startLocalGame(_ mode: LocalMode, humanColor: Character) {

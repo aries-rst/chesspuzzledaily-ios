@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Zug des Tages";
+"NSLocalNetworkUsageDescription" = "Wird verwendet, um Mitspieler in der Nähe über WLAN oder Bluetooth zu finden.";
+"NSUserTrackingUsageDescription" = "Diese Kennung wird verwendet, um dir passendere Werbung zu zeigen.";
+"NSBluetoothAlwaysUsageDescription" = "Wird verwendet, um Mitspieler in der Nähe über WLAN oder Bluetooth zu finden.";

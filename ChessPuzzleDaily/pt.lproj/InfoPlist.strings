@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Lance do Dia";
+"NSLocalNetworkUsageDescription" = "Usado para encontrar outro jogador por perto via Wi-Fi ou Bluetooth.";
+"NSUserTrackingUsageDescription" = "Este identificador é usado para mostrar anúncios mais relevantes.";
+"NSBluetoothAlwaysUsageDescription" = "Usado para encontrar outro jogador por perto via Wi-Fi ou Bluetooth.";

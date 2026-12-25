@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Move of the Day";
+"NSLocalNetworkUsageDescription" = "Used to find another player nearby over Wi-Fi or Bluetooth.";
+"NSUserTrackingUsageDescription" = "This identifier is used to show you more relevant ads.";
+"NSBluetoothAlwaysUsageDescription" = "Used to find another player nearby over Wi-Fi or Bluetooth.";

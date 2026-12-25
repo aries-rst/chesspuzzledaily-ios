@@ -20,6 +20,7 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .task {
             Reminder.apply(store: store)
+            UpdateCheck.shared.check()
             AdsInit.start() // no-op while `adsEnabled` is false (see Ads.swift)
             PremiumStore.shared.start() // loads the "premium" product + current entitlement
             guard controller.db == nil, let url = Bundle.main.url(forResource: "puzzles", withExtension: "json") else { return }
@@ -27,6 +28,9 @@ struct ContentView: View {
                 let data = try Data(contentsOf: url)
                 let db = try await Task.detached(priority: .userInitiated) { try PuzzleDb.parse(data) }.value
                 controller.db = db
+                #if DEBUG
+                if Shots.active { controller.shot() }
+                #endif
             } catch {
                 #if DEBUG
                 print("puzzles.json failed to parse: \(error)")
