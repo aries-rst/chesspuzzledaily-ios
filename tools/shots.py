@@ -18,7 +18,7 @@ def run(tag, t, names):
         sh("xcrun", "simctl", "terminate", u, B); sh("xcrun", "simctl", "launch", u, B, "-shot", n); p = f"{out}/{tag}_{n}.png"; t0 = time.time()
         while time.time() - t0 < 60:  # a slow machine shows the empty launch screen for a while
             time.sleep(2); sh("xcrun", "simctl", "io", u, "screenshot", "--type=png", p)
-            if os.path.exists(p) and os.path.getsize(p) > 70000: break
+            if os.path.exists(p) and os.path.getsize(p) > 130000: break
         time.sleep(12 if "premium" in n else 5); sh("xcrun", "simctl", "io", u, "screenshot", "--type=png", p); log.append(f"{n} {time.time() - t0:.0f}s {os.path.getsize(p)}")
         open(f"{out}/log.txt", "w").write("\n".join(log))
     sh("xcrun", "simctl", "shutdown", u)

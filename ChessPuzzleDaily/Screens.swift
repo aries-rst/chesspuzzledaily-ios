@@ -185,6 +185,7 @@ struct SplashScreen: View {
             while c.db == nil { try? await Task.sleep(nanoseconds: 100_000_000) }
             try? await Task.sleep(nanoseconds: 400_000_000)
             if c.store.lang != nil && c.consumeChallenge() { return }
+            guard !Task.isCancelled else { return }
             c.go(c.store.lang == nil ? .lang : .home)
         }
     }

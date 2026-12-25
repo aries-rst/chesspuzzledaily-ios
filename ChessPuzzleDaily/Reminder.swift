@@ -17,6 +17,7 @@ enum Reminder {
     /// caches the permission decision, so repeat calls after the first don't re-prompt.
     static func apply(store: ProgressStore) {
         guard store.notify else { cancel(); return }
+        guard !Shots.active else { return }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             guard granted else { return }
             DispatchQueue.main.async { schedule(store: store) }
