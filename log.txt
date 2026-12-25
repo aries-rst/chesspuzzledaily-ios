@@ -1,0 +1,17 @@
+phone iPhone 17 Pro Max iOS 26.5
+home_en 36s 1113283
+home_ru 10s 147061
+home_uk 22s 1111710
+play_en 14s 537600
+play_uk 14s 534704
+bot_en 10s 289885
+bot_ru 19s 270061
+human_uz 36s 297275
+daily_en 27s 238384
+premium_de 34s 569759
+premium_ru 27s 584117
+lobby_ar 15s 507712
+settings_uk 15s 814857
+settings_ja 14s 793597
+lessons_uk 12s 606668
+switch_id 15s 547990
