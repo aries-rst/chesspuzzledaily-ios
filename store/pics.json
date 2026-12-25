@@ -1,0 +1,50 @@
+[
+{
+"shots": [
+"home_{}"
+],
+"bg": "#5A3A14",
+"en": "A new puzzle\nevery day",
+"ru": "Новая задача\nкаждый день"
+},
+{
+"shots": [
+"daily_{}"
+],
+"bg": "#1B5E63",
+"en": "Find\nthe best move",
+"ru": "Найдите\nлучший ход"
+},
+{
+"shots": [
+"play_{}"
+],
+"bg": "#7A1F2B",
+"en": "Six bot levels\nup to World champion",
+"ru": "Шесть уровней бота\nдо «Чемпиона мира»"
+},
+{
+"shots": [
+"bot_{}"
+],
+"bg": "#1F3F7A",
+"en": "Play\na full game",
+"ru": "Сыграйте\nцелую партию"
+},
+{
+"shots": [
+"lessons_{}"
+],
+"bg": "#2F5A2A",
+"en": "Short lessons\nin tactics",
+"ru": "Короткие уроки\nтактики"
+},
+{
+"shots": [
+"settings_{}"
+],
+"bg": "#3D2A5E",
+"en": "14 boards and\n6 sets of pieces",
+"ru": "14 досок и\n6 наборов фигур"
+}
+]

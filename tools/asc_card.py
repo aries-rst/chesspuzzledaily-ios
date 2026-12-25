@@ -59,7 +59,7 @@ def fill():
         at = {"description": t["desc"], "keywords": t["kw"], "promotionalText": t["promo"], "whatsNew": t["new"], "supportUrl": SITE, "marketingUrl": SITE}
         if loc in vl: call("PATCH", f"/v1/appStoreVersionLocalizations/{vl[loc]}", res("appStoreVersionLocalizations", vl[loc], at))
         else: vl[loc] = call("POST", "/v1/appStoreVersionLocalizations", res("appStoreVersionLocalizations", None, dict(at, locale=loc), {"appStoreVersion": ref("appStoreVersions", v)})).get("data", {}).get("id")
-        for kind, folder in (("APP_IPHONE_67", "phone"), ("APP_IPAD_PRO_3GEN_129", "ipad")):
+        for kind, folder in (("APP_IPHONE_67", "phone"),):
             fs = sorted(glob.glob(f"store/{loc}/{folder}/*.jpg"))
             if not fs or not vl.get(loc): bad.append(f"no pictures {loc} {folder}"); continue
             sets = call("GET", f"/v1/appStoreVersionLocalizations/{vl[loc]}/appScreenshotSets")["data"]
