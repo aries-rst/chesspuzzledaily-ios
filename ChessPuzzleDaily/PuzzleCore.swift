@@ -63,6 +63,8 @@ enum Daily {
     // Puzzle #1 = 1 Oct 2026 (same as the Android/HTML prototype's EPOCH).
     static let EPOCH_DAYS: Int = Calendar0.daysFromCivil(2026, 10, 1)
     static let ATTEMPTS = 3
+    /// The last days of the archive that open without an ad (same as Android).
+    static let FREE_ARCHIVE_DAYS = 7
 
     static func numberFor(_ civilDays: Int) -> Int { civilDays - EPOCH_DAYS + 1 }
     static func civilDaysOf(_ n: Int) -> Int { EPOCH_DAYS + n - 1 }

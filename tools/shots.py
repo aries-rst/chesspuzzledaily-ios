@@ -22,5 +22,5 @@ def run(tag, t, names):
         time.sleep(12 if "premium" in n else 5); sh("xcrun", "simctl", "io", u, "screenshot", "--type=png", p); log.append(f"{n} {time.time() - t0:.0f}s {os.path.getsize(p)}")
         open(f"{out}/log.txt", "w").write("\n".join(log))
     sh("xcrun", "simctl", "shutdown", u)
-run("phone", pick("Pro Max"), [f"{n}_{l}" for n in ("home", "bot", "daily", "lessons", "play", "settings", "human", "stats") for l in ("en", "ru")] + ["play_uk", "lobby_uk", "switch_id"])
+run("phone", pick("Pro Max"), [f"{n}_{l}" for n in ("home", "bot", "daily", "lessons", "play", "settings", "human", "stats", "archive") for l in ("en", "ru")] + ["play_uk", "lobby_uk", "switch_id"])
 run("small", pick("iPhone SE"), ["play_ru"])

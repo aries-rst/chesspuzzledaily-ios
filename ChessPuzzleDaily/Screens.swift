@@ -522,9 +522,13 @@ struct ArchiveScreen: View {
             Page {
                 Header(c: c, title: s.archive)
                 if n <= 1 { Text(s.archiveEmpty).foregroundColor(MUTED).multilineTextAlignment(.center).frame(maxWidth: .infinity) }
+                else {
+                    Text(playText(c.lang, "Последние {n} дней архива — бесплатно. Тренировка открыта полностью.", "The last {n} days of the archive are free. Training is fully open.").replacingOccurrences(of: "{n}", with: "\(Daily.FREE_ARCHIVE_DAYS)"))
+                        .foregroundColor(MUTED).font(.system(size: 13)).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 12)
+                }
                 ForEach(Array(stride(from: n - 1, through: 1, by: -1)), id: \.self) { d in
                     let b = Daily.bucketOf(d); let r = c.store.days[d]
-                    let open = c.store.unlocked.contains(d) || r != nil
+                    let open = c.isArchiveOpen(d)
                     let date = Date(timeIntervalSince1970: TimeInterval(Daily.civilDaysOf(d)) * 86400)
                     let status: String = {
                         guard let r else { return open ? "" : "🔒" }

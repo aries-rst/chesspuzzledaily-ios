@@ -1,5 +1,6 @@
 {
 "ar": {
+"The last {n} days of the archive are free. Training is fully open.": "آخر {n} أيام في الأرشيف مجانية. التدريب مفتوح بالكامل.",
 "A new version is out — update": "صدر إصدار جديد — تحديث",
 "Accept draw": "قبول",
 "Ad privacy settings": "إعدادات خصوصية الإعلانات",
@@ -103,6 +104,7 @@
 "🤝 Draw — threefold repetition": "🤝 تعادل: تكرار الوضع ثلاث مرات"
 },
 "de": {
+"The last {n} days of the archive are free. Training is fully open.": "Die letzten {n} Tage im Archiv sind kostenlos. Das Training ist frei verfügbar.",
 "A new version is out — update": "Neue Version verfügbar – aktualisieren",
 "Accept draw": "Annehmen",
 "Ad privacy settings": "Datenschutz bei Werbung",
@@ -206,6 +208,7 @@
 "🤝 Draw — threefold repetition": "🤝 Remis: Dreifache Stellungswiederholung"
 },
 "es": {
+"The last {n} days of the archive are free. Training is fully open.": "Los últimos {n} días del archivo son gratis. El entrenamiento está totalmente abierto.",
 "A new version is out — update": "Hay una nueva versión: actualizar",
 "Accept draw": "Aceptar",
 "Ad privacy settings": "Privacidad de los anuncios",
@@ -309,6 +312,7 @@
 "🤝 Draw — threefold repetition": "🤝 Tablas: Triple repetición"
 },
 "fa": {
+"The last {n} days of the archive are free. Training is fully open.": "{n} روز آخر بایگانی رایگان است. تمرین کاملاً باز است.",
 "A new version is out — update": "نسخهٔ جدید منتشر شد — به‌روزرسانی",
 "Accept draw": "پذیرفتن",
 "Ad privacy settings": "تنظیمات حریم خصوصی تبلیغات",
@@ -412,6 +416,7 @@
 "🤝 Draw — threefold repetition": "🤝 تساوی: تکرار سه‌باره"
 },
 "fr": {
+"The last {n} days of the archive are free. Training is fully open.": "Les {n} derniers jours des archives sont gratuits. L’entraînement est entièrement ouvert.",
 "A new version is out — update": "Nouvelle version disponible : mettre à jour",
 "Accept draw": "Accepter",
 "Ad privacy settings": "Confidentialité des publicités",
@@ -515,6 +520,7 @@
 "🤝 Draw — threefold repetition": "🤝 Nulle: Triple répétition"
 },
 "hi": {
+"The last {n} days of the archive are free. Training is fully open.": "संग्रह के पिछले {n} दिन मुफ़्त हैं। अभ्यास पूरी तरह खुला है।",
 "A new version is out — update": "नया संस्करण आ गया है — अपडेट करें",
 "Accept draw": "स्वीकारें",
 "Ad privacy settings": "विज्ञापन गोपनीयता सेटिंग",
@@ -618,6 +624,7 @@
 "🤝 Draw — threefold repetition": "🤝 ड्रॉ: तीन बार दोहराव"
 },
 "id": {
+"The last {n} days of the archive are free. Training is fully open.": "{n} hari terakhir di arsip gratis. Latihan terbuka penuh.",
 "A new version is out — update": "Versi baru tersedia — perbarui",
 "Accept draw": "Terima",
 "Ad privacy settings": "Privasi iklan",
@@ -721,6 +728,7 @@
 "🤝 Draw — threefold repetition": "🤝 Remis: Pengulangan tiga kali"
 },
 "ja": {
+"The last {n} days of the archive are free. Training is fully open.": "アーカイブは直近{n}日分が無料。トレーニングはすべて開放されています。",
 "A new version is out — update": "新しいバージョンがあります — 更新",
 "Accept draw": "承認",
 "Ad privacy settings": "広告のプライバシー設定",
@@ -824,6 +832,7 @@
 "🤝 Draw — threefold repetition": "🤝 引き分け: 同一局面3回"
 },
 "kk": {
+"The last {n} days of the archive are free. Training is fully open.": "Мұрағаттың соңғы {n} күні тегін. Жаттығу толық ашық.",
 "A new version is out — update": "Жаңа нұсқа шықты — жаңарту",
 "Accept draw": "Қабылдау",
 "Ad privacy settings": "Жарнама құпиялылығының параметрлері",
@@ -927,6 +936,7 @@
 "🤝 Draw — threefold repetition": "🤝 Тең ойын: Позиция үш рет қайталанды"
 },
 "ko": {
+"The last {n} days of the archive are free. Training is fully open.": "보관함의 최근 {n}일은 무료입니다. 훈련은 모두 열려 있습니다.",
 "A new version is out — update": "새 버전이 나왔습니다 — 업데이트",
 "Accept draw": "수락",
 "Ad privacy settings": "광고 개인정보 설정",
@@ -1030,6 +1040,7 @@
 "🤝 Draw — threefold repetition": "🤝 무승부: 3회 반복"
 },
 "pt": {
+"The last {n} days of the archive are free. Training is fully open.": "Os últimos {n} dias do arquivo são grátis. O treino está totalmente liberado.",
 "A new version is out — update": "Há uma nova versão: atualizar",
 "Accept draw": "Aceitar",
 "Ad privacy settings": "Privacidade dos anúncios",
@@ -1133,6 +1144,7 @@
 "🤝 Draw — threefold repetition": "🤝 Empate: Tripla repetição"
 },
 "tr": {
+"The last {n} days of the archive are free. Training is fully open.": "Arşivin son {n} günü ücretsiz. Antrenman tamamen açık.",
 "A new version is out — update": "Yeni sürüm çıktı — güncelle",
 "Accept draw": "Kabul et",
 "Ad privacy settings": "Reklam gizliliği ayarları",
@@ -1236,6 +1248,7 @@
 "🤝 Draw — threefold repetition": "🤝 Berabere: Üç kez tekrar"
 },
 "uk": {
+"The last {n} days of the archive are free. Training is fully open.": "Останні {n} днів архіву — безкоштовно. Тренування відкрите повністю.",
 "A new version is out — update": "Вийшла нова версія — оновити",
 "Accept draw": "Прийняти",
 "Ad privacy settings": "Налаштування конфіденційності реклами",
@@ -1339,6 +1352,7 @@
 "🤝 Draw — threefold repetition": "🤝 Нічия: Триразове повторення позиції"
 },
 "uz": {
+"The last {n} days of the archive are free. Training is fully open.": "Arxivning so‘nggi {n} kuni bepul. Mashq to‘liq ochiq.",
 "A new version is out — update": "Yangi versiya chiqdi — yangilash",
 "Accept draw": "Qabul qilish",
 "Ad privacy settings": "Reklama maxfiyligi sozlamalari",
@@ -1442,6 +1456,7 @@
 "🤝 Draw — threefold repetition": "🤝 Durang: Pozitsiya uch marta takrorlandi"
 },
 "zh-CN": {
+"The last {n} days of the archive are free. Training is fully open.": "历史中最近 {n} 天免费。训练全部开放。",
 "A new version is out — update": "新版本已发布 — 更新",
 "Accept draw": "接受",
 "Ad privacy settings": "广告隐私设置",
@@ -1545,6 +1560,7 @@
 "🤝 Draw — threefold repetition": "🤝 和棋: 三次重复局面"
 },
 "zh-TW": {
+"The last {n} days of the archive are free. Training is fully open.": "歷史中最近 {n} 天免費。訓練全部開放。",
 "A new version is out — update": "新版本已發布 — 更新",
 "Accept draw": "接受",
 "Ad privacy settings": "廣告隱私權設定",

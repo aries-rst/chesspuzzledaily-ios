@@ -131,6 +131,7 @@ final class GameController: ObservableObject {
         case "lobby": go(.netLobby)
         case "settings": go(.settings)
         case "stats": go(.stats)
+        case "archive": go(.archive)
         case "lessons": go(.lessons)
         case "daily": startDaily(today())
         case "training": startTraining()
@@ -411,8 +412,13 @@ final class GameController: ObservableObject {
         setup(rec, .daily)
     }
 
+    /// The last FREE_ARCHIVE_DAYS days are free; older ones open for a rewarded ad (or were opened/played before).
+    func isArchiveOpen(_ n: Int) -> Bool {
+        n >= today() - Daily.FREE_ARCHIVE_DAYS || store.unlocked.contains(n) || store.days[n] != nil
+    }
+
     func openArchiveDay(_ n: Int) {
-        if store.unlocked.contains(n) || store.days[n] != nil { startDaily(n, fromArchive: true); return }
+        if isArchiveOpen(n) { startDaily(n, fromArchive: true); return }
         RewardedAdManager.show { [weak self] in self?.store.unlock(n); self?.startDaily(n, fromArchive: true) }
     }
 
