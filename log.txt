@@ -1,0 +1,24 @@
+phone iPhone 17 Pro Max iOS 26.5
+home_en 36s 1114699
+home_ru 51s 1108551
+bot_en 28s 289890
+bot_ru 11s 89462
+daily_en 36s 240813
+daily_ru 36s 242205
+lessons_en 29s 599589
+lessons_ru 24s 610040
+play_en 19s 567452
+play_ru 42s 561916
+settings_en 22s 805513
+settings_ru 14s 816377
+human_en 21s 291841
+human_ru 14s 293341
+stats_en 13s 500770
+stats_ru 18s 502017
+archive_en 22s 673665
+archive_ru 13s 664740
+play_uk 13s 557173
+lobby_uk 17s 502417
+switch_id 19s 547990
+small iPhone SE (3rd generation) iOS 26.5
+play_ru 48s 231993
